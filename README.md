@@ -31,7 +31,7 @@ Kong API Gateway (porta 9000 - Docker)
 |
 | proxy interno Docker
 v
-Django + DRF (porta 8000 - Docker)
+Django + DRF (porta 8001 - Docker)
 |
 | requests
 v
@@ -42,7 +42,7 @@ SWAPI (https://swapi.dev/api/
 ### Fluxo de requisições
 
 1. O navegador faz requisição para **Kong** (`http://localhost:9000/api/...`)
-2. Kong roteia para o serviço Django (`http://django:8000`)
+2. Kong roteia para o serviço Django (`http://django:8001`)
 3. Django consulta a SWAPI, processa e retorna ao cliente
 4. O frontend renderiza os dados em cards com imagens
 
