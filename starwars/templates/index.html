@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Star Wars Explorer</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'starwars/style.css' %}">
+  <link rel="icon" href="/static/favicon.ico">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">★</div>
+      <div>
+        <div class="title">Star Wars Explorer</div>
+        <div class="subtitle">Django + DRF + SWAPI</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="ghost" id="btnAbout">Como funciona</button>
+      <a class="ghost" href="/api/starwars/people/?search=Luke" target="_blank" rel="noreferrer">Abrir API</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Busca</h2>
+        <p>Escolha uma categoria e procure por nome ou ID. Clique em um card para ver detalhes.</p>
+      </div>
+
+      <div class="controls">
+        <label class="field">
+          <span>Categoria</span>
+          <select id="category">
+            <option value="people">Personagens</option>
+            <option value="films">Filmes</option>
+            <option value="starships">Naves</option>
+            <option value="planets">Planetas</option>
+            <option value="species">Espécies</option>
+            <option value="vehicles">Veículos</option>
+          </select>
+        </label>
+
+        <label class="field grow">
+          <span>Pesquisar</span>
+          <input id="query" placeholder="Ex: Luke | 1 | people/1 | Tatooine..." />
+        </label>
+
+        <button class="primary" id="btnSearch">
+          <span class="btnText">Buscar</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="expand" />
+        <span>Expandir links (homeworld, films…)</span>
+      </label>
+
+      <div class="meta">
+        <div id="status" class="status">Pronto.</div>
+        <div class="pager">
+          <button class="ghost" id="btnPrev" disabled>◀ Anterior</button>
+          <button class="ghost" id="btnNext" disabled>Próximo ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="results-head">
+        <h2>Resultados</h2>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div id="grid" class="grid"></div>
+
+      <div id="empty" class="empty hidden">
+        <div class="emptyBox">
+          <div class="emptyIcon">🛰️</div>
+          <div class="emptyTitle">Nada por aqui</div>
+          <div class="emptyText">Tente: <b>Luke</b>, <b>Vader</b>, <b>Tatooine</b>, <b>people/1</b>.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalClose"></div>
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <div id="modalTitle" class="modal-title">Detalhes</div>
+          <div id="modalSubtitle" class="modal-subtitle"></div>
+        </div>
+        <button class="ghost" id="modalX">✕</button>
+      </div>
+      <pre id="modalBody" class="modal-body"></pre>
+    </div>
+  </div>
+
+  <script src="{% static 'starwars/script.js' %}"></script>
+</body>
+</html>
+

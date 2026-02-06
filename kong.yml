@@ -1,0 +1,24 @@
+_format_version: "3.0"
+
+services:
+- name: django-api
+  url: http://django:8000
+  routes:
+  - name: django-route
+    paths:
+    - /api
+    strip_path: false
+
+plugins:
+- name: cors
+  config:
+    origins:
+    - "*"
+    methods:
+    - GET
+    - OPTIONS
+    headers:
+    - Accept
+    - Content-Type
+    credentials: false
+

@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  django:
+    build: .
+    container_name: django
+    ports:
+      - "8000:8000"
+
+  kong:
+    image: kong:3.6
+    container_name: kong
+    depends_on:
+      - django
+    ports:
+      - "9000:8000"
+      - "9000:8000"
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+    volumes:
+      - ./kong.yml:/kong/declarative/kong.yml:ro
+
